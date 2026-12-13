@@ -1,1355 +1,762 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
   <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>YCMedia 청소년교회 미디어팀</title>
+    <meta
+      name="claude:search"
+      content="천안아산 제자청소년교회 미디어팀 YCMedia 소개 페이지. 스크롤하면 뷰파인더 프레임이 화면 밖으로 확장되고 영상, 디자인, 방송 사역 장면이 차례로 움직인다. 남색 무대 조명 분위기의 스크롤 애니메이션 원페이지 사이트."
+    />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-    <title>YC Media — Ideas into visuals.</title>
-
+    <meta name="theme-color" content="#111111" />
+    <meta name="description" content="YCMedia — Youth Church Media" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="청소년교회 미디어팀" />
     <meta
-      name="description"
-      content="YC Media — We turn ideas into visual experiences through video, photography, audio, and digital media."
+      property="og:description"
+      content="하나님의 메시지가 더 멀리, 더 깊이 전해지도록 청소년교회 미디어팀이 함께합니다."
     />
-
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-
-    <style type="text/tailwindcss">
-      * {
-        font-family: 'Pretendard', sans-serif;
+    <meta
+      property="og:image"
+      content="https://www.jejach.net/files/attach/images/259091/091/259/6198069463013be7a85c69e42651e5d8.jpg"
+    />
+    <meta property="og:image:width" content="1648" />
+    <meta property="og:image:height" content="928" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Gothic+A1:wght@400;500;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --stage: #14163a;
+        --paper: #e9ecfa;
+        --ink: #14163a;
+        --light: #f3f5ff;
+        --blue: #3b4bff;
+        --amber: #ffc24b;
+        --tally: #ff4d5e;
+        box-sizing: border-box;
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
       }
-
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme='light']) {
+          color-scheme: dark;
+          --stage: #0d0f2b;
+          --paper: #232653;
+          --ink: #f3f5ff;
+        }
+      }
+      :root[data-theme='dark'] {
+        color-scheme: dark;
+        --stage: #0d0f2b;
+        --paper: #232653;
+        --ink: #f3f5ff;
+      }
       html {
+        scroll-snap-type: y mandatory;
         scroll-behavior: smooth;
+        scroll-padding-top: env(safe-area-inset-top, 0px);
       }
-
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
       body {
-        background: #fff;
-        color: #111;
-        overflow-x: hidden;
-        letter-spacing: -0.01em;
+        background: var(--stage);
+        color: var(--light);
+        font:
+          400 17px/1.75 'Gothic A1',
+          sans-serif;
+        word-break: keep-all;
       }
-
-      ::selection {
-        background: #111;
-        color: #fff;
+      h1,
+      h2,
+      h3,
+      .en {
+        font-family: 'Bricolage Grotesque', 'Gothic A1', sans-serif;
+        letter-spacing: -0.035em;
+        line-height: 0.98;
       }
-
-      /* --------------------------------
-       Cursor
-    -------------------------------- */
-
-      .cursor {
+      a {
+        color: inherit;
+      }
+      a:focus-visible {
+        outline: 3px solid var(--amber);
+        outline-offset: 4px;
+      }
+      nav {
         position: fixed;
         top: 0;
         left: 0;
-        width: 18px;
-        height: 18px;
-        border: 1px solid #111;
-        border-radius: 9999px;
-        pointer-events: none;
-        z-index: 9999;
-        transform: translate(-50%, -50%);
-        transition:
-          width 0.25s ease,
-          height 0.25s ease,
-          background 0.25s ease,
-          border-color 0.25s ease;
-        mix-blend-mode: difference;
-      }
-
-      .cursor.active {
-        width: 72px;
-        height: 72px;
-        background: #fff;
-        border-color: #fff;
-      }
-
-      .cursor::after {
-        content: '';
-        position: absolute;
-        inset: 0;
+        right: 0;
+        z-index: 20;
         display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 9px;
-        font-weight: 600;
-        letter-spacing: 0.08em;
-        color: #111;
-        opacity: 0;
-        transition: opacity 0.2s ease;
+        justify-content: space-between;
+        gap: 12px;
+        padding: calc(14px + env(safe-area-inset-top, 0px)) 5vw 14px;
+        mix-blend-mode: difference;
+        color: #fff;
+        font-size: 14px;
       }
-
-      .cursor.active::after {
-        opacity: 1;
+      nav a {
+        text-decoration: none;
       }
-
-      @media (max-width: 768px) {
-        .cursor {
+      nav div {
+        display: flex;
+        gap: 18px;
+      }
+      .scene {
+        position: relative;
+      }
+      .stop {
+        position: absolute;
+        left: 0;
+        width: 1px;
+        height: 1px;
+        scroll-snap-align: start;
+        scroll-snap-stop: always;
+      }
+      footer {
+        scroll-snap-align: start;
+        scroll-snap-stop: always;
+      }
+      .pin {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        height: 100svh;
+        overflow: hidden;
+      }
+      /* hero */
+      #top {
+        height: 200vh;
+        height: 200svh;
+      }
+      #top .pin {
+        display: grid;
+        place-items: center;
+        text-align: center;
+      }
+      .frame {
+        position: absolute;
+        width: calc(72vw + var(--p) * 60vw);
+        height: calc(62vh + var(--p) * 75vh);
+        background:
+          radial-gradient(ellipse 30% 75% at 22% 0, #3b4bffcc, transparent 70%),
+          radial-gradient(ellipse 30% 75% at 78% 0, #ffc24b77, transparent 70%),
+          #1d2056;
+      }
+      .frame i {
+        position: absolute;
+        width: 44px;
+        height: 44px;
+        border: solid var(--light);
+        border-width: 3px 0 0 3px;
+      }
+      .frame i:nth-child(1) {
+        top: 14px;
+        left: 14px;
+      }
+      .frame i:nth-child(2) {
+        top: 14px;
+        right: 14px;
+        rotate: 90deg;
+      }
+      .frame i:nth-child(3) {
+        bottom: 14px;
+        right: 14px;
+        rotate: 180deg;
+      }
+      .frame i:nth-child(4) {
+        bottom: 14px;
+        left: 14px;
+        rotate: 270deg;
+      }
+      .tc {
+        position: absolute;
+        bottom: 26px;
+        left: 0;
+        right: 0;
+        font-size: 13px;
+        font-variant-numeric: tabular-nums;
+      }
+      .tc b {
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--tally);
+        margin-right: 8px;
+      }
+      .hero {
+        position: relative;
+        padding: 0 6vw;
+      }
+      h1 {
+        font-size: clamp(56px, 13vw, 190px);
+        font-weight: 800;
+        scale: calc(1 + var(--p) * 0.35);
+      }
+      .hero p {
+        margin-top: 28px;
+        opacity: calc(1 - var(--p) * 3);
+      }
+      .cue {
+        position: absolute;
+        bottom: 3vh;
+        left: 0;
+        right: 0;
+        display: grid;
+        justify-items: center;
+        gap: 8px;
+        font-size: 13px;
+        pointer-events: none;
+        opacity: calc(1 - var(--p) * 4);
+      }
+      .cue i {
+        width: 3px;
+        height: 48px;
+        border-radius: 3px;
+        background:
+          linear-gradient(var(--amber), var(--amber)) 0 -18px/100% 18px
+            no-repeat,
+          #ffffff30;
+        animation: cue 1.6s ease-in-out infinite;
+      }
+      @keyframes cue {
+        to {
+          background-position:
+            0 66px,
+            0 0;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .cue {
           display: none;
         }
       }
-
-      /* --------------------------------
-       Scroll progress
-    -------------------------------- */
-
-      #scroll-progress {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 0;
-        height: 2px;
-        background: #111;
-        z-index: 10000;
+      /* about */
+      #about {
+        height: 260vh;
+        height: 260svh;
+        scroll-snap-align: start;
+        scroll-snap-stop: always;
+        background: var(--paper);
+        color: var(--ink);
       }
-
-      /* --------------------------------
-       Grid background
-    -------------------------------- */
-
-      .hero-grid {
-        background-image:
-          linear-gradient(to right, rgba(0, 0, 0, 0.055) 1px, transparent 1px),
-          linear-gradient(to bottom, rgba(0, 0, 0, 0.055) 1px, transparent 1px);
-        background-size: 80px 80px;
+      #about .pin {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 0 8vw;
       }
-
-      /* --------------------------------
-       Hero orb
-    -------------------------------- */
-
-      .hero-orb {
-        position: absolute;
-        width: 420px;
-        height: 420px;
-        border-radius: 9999px;
-        background: #111;
-        filter: blur(0);
-        opacity: 0.035;
-        pointer-events: none;
-        transform: translate(-50%, -50%);
+      #about h2 {
+        font-family: 'Gothic A1', sans-serif;
+        font-size: clamp(30px, 5.2vw, 70px);
+        line-height: 1.3;
+        max-width: 17em;
+        font-weight: 800;
       }
-
-      @media (max-width: 768px) {
-        .hero-orb {
-          width: 240px;
-          height: 240px;
-        }
+      #about h2 span {
+        opacity: 0.13;
+        transition: opacity 0.25s;
       }
-
-      /* --------------------------------
-       Marquee
-    -------------------------------- */
-
-      .marquee {
-        width: 100%;
-        overflow: hidden;
-        white-space: nowrap;
-      }
-
-      .marquee-track {
-        display: inline-flex;
-        align-items: center;
-        width: max-content;
-        will-change: transform;
-      }
-
-      .marquee-track span {
-        flex-shrink: 0;
-        margin: 0 32px;
-        font-size: 12px;
-        font-weight: 500;
-        letter-spacing: 0.08em;
-      }
-
-      .marquee-track .dot {
-        margin: 0;
-        color: #d1d5db;
-        letter-spacing: 0;
-      }
-
-      /* --------------------------------
-       Reveal
-    -------------------------------- */
-
-      .reveal {
-        opacity: 0;
-        transform: translateY(32px);
-        transition:
-          opacity 0.8s ease,
-          transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-      }
-
-      .reveal.visible {
+      #about h2 span.on {
         opacity: 1;
-        transform: translateY(0);
       }
-
-      /* --------------------------------
-       Hero words
-    -------------------------------- */
-
-      .hero-word {
-        display: inline-block;
+      #about p {
+        max-width: 36em;
+        margin-top: 32px;
+      }
+      /* work */
+      #work {
+        height: 400vh;
+        height: 400svh;
+        scroll-snap-align: start;
+        scroll-snap-stop: always;
+      }
+      .shot {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        grid-template-columns: 1fr 1.2fr;
+        align-items: center;
+        gap: 5vw;
+        padding: 70px 7vw;
         opacity: 0;
-        transform: translateY(100%);
-        animation: heroWord 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        visibility: hidden;
+        transition:
+          opacity 0.45s,
+          visibility 0.45s;
       }
-
-      @keyframes heroWord {
-        to {
-          opacity: 1;
-          transform: translateY(0);
+      .shot.on {
+        opacity: 1;
+        visibility: visible;
+      }
+      .shot h3 {
+        font-size: clamp(52px, 9vw, 132px);
+        font-weight: 800;
+      }
+      .shot p {
+        font-size: 19px;
+        margin-top: 14px;
+        font-weight: 800;
+      }
+      .shot .say {
+        font-size: 17px;
+        margin-top: 2px;
+        font-weight: 400;
+        opacity: 0.75;
+      }
+      .shot ul {
+        list-style: none;
+        margin-top: 20px;
+        font-size: 16px;
+      }
+      .shot li {
+        padding: 8px 0;
+        border-top: 1px solid #ffffff26;
+      }
+      @media (max-width: 700px) {
+        .shot .art {
+          height: 24vh;
+        }
+        .shot ul {
+          margin-top: 10px;
+          font-size: 14px;
+        }
+        .shot li {
+          padding: 3px 0;
+        }
+        .shot p {
+          margin-top: 8px;
         }
       }
-
-      /* --------------------------------
-       Work image
-    -------------------------------- */
-
-      .work-image {
+      .art {
+        position: relative;
+        height: min(48vh, 420px);
+        border-radius: 18px;
+        background: #22265f;
         overflow: hidden;
       }
-
-      .work-image img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      .clips {
+        position: absolute;
+        inset: 18% 0;
+        display: grid;
+        gap: 12px;
+        translate: calc(var(--s) * -30%) 0;
       }
-
-      .work-card:hover .work-image img {
-        transform: scale(1.045);
+      .clips div {
+        width: 170%;
+        margin-left: 50%;
+        border-radius: 8px;
+        background: repeating-linear-gradient(
+          90deg,
+          var(--blue) 0 92px,
+          #22265f 92px 97px
+        );
       }
-
-      /* --------------------------------
-       Service
-    -------------------------------- */
-
-      .service-item {
-        transition:
-          border-color 0.3s ease,
-          padding-left 0.3s ease;
+      .clips div:nth-child(2) {
+        margin-left: 30%;
+        background: repeating-linear-gradient(
+          90deg,
+          var(--amber) 0 150px,
+          #22265f 150px 158px
+        );
       }
-
-      .service-item:hover {
-        padding-left: 10px;
+      .clips div:nth-child(3) {
+        margin-left: 62%;
+        background: repeating-linear-gradient(
+          90deg,
+          #8b93ff 0 4px,
+          transparent 4px 9px
+        );
       }
-
-      .service-arrow {
-        transition: transform 0.3s ease;
+      .head {
+        position: absolute;
+        left: 50%;
+        top: 8%;
+        bottom: 8%;
+        width: 3px;
+        background: var(--tally);
       }
-
-      .service-item:hover .service-arrow {
-        transform: translateX(6px);
+      .shape {
+        position: absolute;
+        width: 44%;
+        aspect-ratio: 1;
+        mix-blend-mode: screen;
       }
-
-      /* --------------------------------
-       Magnetic button
-    -------------------------------- */
-
-      .magnetic {
-        transition: transform 0.2s ease;
+      .a {
+        background: var(--blue);
+        border-radius: 50%;
+        left: calc(-30% + var(--s) * 50%);
+        top: 12%;
       }
-
-      /* --------------------------------
-       Mobile
-    -------------------------------- */
-
-      @media (max-width: 768px) {
-        .hero-grid {
-          background-size: 50px 50px;
+      .b {
+        background: var(--tally);
+        right: calc(-30% + var(--s) * 52%);
+        top: 25%;
+        rotate: calc(var(--s) * 135deg);
+      }
+      .c {
+        background: var(--amber);
+        clip-path: polygon(50% 0, 100% 100%, 0 100%);
+        left: 29%;
+        bottom: calc(-50% + var(--s) * 65%);
+      }
+      .meter {
+        position: absolute;
+        inset: 22% 8% 10%;
+        display: flex;
+        gap: 2.5%;
+        align-items: flex-end;
+      }
+      .meter i {
+        flex: 1;
+        height: calc(8% + var(--s) * var(--h) * 1%);
+        background: linear-gradient(0deg, var(--blue), var(--amber));
+        border-radius: 4px;
+        animation: lv 0.9s ease-in-out infinite alternate;
+        transform-origin: bottom;
+      }
+      .meter i:nth-child(3n) {
+        animation-delay: -0.5s;
+      }
+      .meter i:nth-child(3n + 1) {
+        animation-delay: -0.25s;
+      }
+      @keyframes lv {
+        to {
+          transform: scaleY(0.6);
         }
-
-        .marquee-track span {
-          margin: 0 20px;
-          font-size: 11px;
+      }
+      .air {
+        position: absolute;
+        top: 18px;
+        right: 18px;
+        padding: 2px 16px;
+        border-radius: 6px;
+        background: var(--tally);
+        color: #14163a;
+        font-weight: 800;
+        opacity: calc(var(--s) * 2);
+      }
+      .tabs {
+        position: absolute;
+        bottom: 22px;
+        left: 7vw;
+        right: 7vw;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+      .tabs span {
+        font-size: 14px;
+        padding-top: 10px;
+        background:
+          linear-gradient(var(--amber), var(--amber)) 0 0 /
+            calc(var(--f, 0) * 100%) 3px no-repeat,
+          linear-gradient(#ffffff30, #ffffff30) 0 0/100% 3px no-repeat;
+      }
+      /* story */
+      #story {
+        height: 220vh;
+        height: 220svh;
+        scroll-snap-align: start;
+        scroll-snap-stop: always;
+        background: #2b339c;
+        color: #fff;
+      }
+      #story .pin {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 4vh;
+      }
+      #story h2 {
+        font-size: clamp(40px, 8.4vw, 128px);
+        font-weight: 800;
+        white-space: nowrap;
+        padding: 0 6vw;
+      }
+      #story h2:first-child {
+        translate: calc(max(0, 1 - var(--p) * 1.3) * 70vw) 0;
+      }
+      #story h2:last-child {
+        align-self: flex-end;
+        translate: calc(max(0, 1 - var(--p) * 1.3) * -70vw) 0;
+      }
+      footer {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        padding: 100px 8vw 40px;
+        background:
+          radial-gradient(ellipse 60% 55% at 15% 0, #3b4bff55, transparent 70%),
+          var(--stage);
+        color: var(--light);
+      }
+      footer h2 {
+        font-size: clamp(52px, 11vw, 160px);
+        font-weight: 800;
+      }
+      footer p {
+        margin: 28px 0;
+      }
+      .btn {
+        background: var(--amber);
+        color: #14163a;
+        text-decoration: none;
+        padding: 16px 30px;
+        border-radius: 99px;
+        font-weight: 800;
+      }
+      footer small {
+        margin-top: 14vh;
+      }
+      @media (max-width: 700px) {
+        .shot {
+          grid-template-columns: 1fr;
+          align-content: center;
+          gap: 24px;
+        }
+        .art {
+          height: 36vh;
+        }
+        nav div {
+          gap: 12px;
+          font-size: 13px;
+        }
+        #story h2 {
+          white-space: normal;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+          scroll-snap-type: none;
+        }
+        .stop {
+          display: none;
+        }
+        .scene {
+          height: auto !important;
+        }
+        .pin {
+          position: static;
+          height: auto;
+          min-height: 100vh;
+          padding-block: 100px;
+        }
+        .shot {
+          position: static;
+          opacity: 1;
+          visibility: visible;
+        }
+        .tabs {
+          display: none;
+        }
+        #about h2 span {
+          opacity: 1;
+        }
+        .frame {
+          width: 88vw;
+          height: 70vh;
+        }
+        #top .pin {
+          height: 100vh;
+        }
+        #story h2 {
+          translate: none !important;
+        }
+        .meter i {
+          animation: none;
         }
       }
     </style>
   </head>
-
   <body>
-    <!-- Scroll Progress -->
+    <nav><a class="en" href="#top">YC.MEDIA</a></nav>
 
-    <div id="scroll-progress"></div>
-
-    <!-- Cursor -->
-
-    <div class="cursor"></div>
-
-    <!-- =====================================
-       HEADER
-  ====================================== -->
-
-    <header
-      class="fixed top-0 left-0 w-full z-50 bg-white/80 backdrop-blur-md border-b border-gray-100"
-    >
-      <div
-        class="max-w-[1440px] mx-auto px-6 md:px-10 h-[76px] flex items-center justify-between"
-      >
-        <!-- Logo -->
-
-        <a href="#home" class="flex items-center gap-3 magnetic">
-          <div
-            class="w-9 h-9 rounded-full bg-black text-white flex items-center justify-center text-[11px] font-semibold tracking-[-0.02em]"
-          >
-            YC
-          </div>
-
-          <span class="text-[15px] font-semibold tracking-[-0.025em]">
-            YC Media
-          </span>
-        </a>
-
-        <!-- Navigation -->
-
-        <nav class="hidden md:flex items-center gap-8">
-          <a
-            href="#home"
-            class="text-[12px] font-medium text-gray-500 hover:text-black transition-colors"
-          >
-            Home
-          </a>
-
-          <a
-            href="#about"
-            class="text-[12px] font-medium text-gray-500 hover:text-black transition-colors"
-          >
-            About
-          </a>
-
-          <a
-            href="#works"
-            class="text-[12px] font-medium text-gray-500 hover:text-black transition-colors"
-          >
-            Works
-          </a>
-
-          <a
-            href="#team"
-            class="text-[12px] font-medium text-gray-500 hover:text-black transition-colors"
-          >
-            Team
-          </a>
-        </nav>
-
-        <!-- Right -->
-
-        <div class="flex items-center gap-4">
-          <a
-            href="/ko/"
-            class="text-[11px] font-medium tracking-[0.08em] text-gray-400 hover:text-black transition-colors"
-          >
-            KO
-          </a>
-
-          <a
-            href="#contact"
-            class="hidden sm:inline-flex magnetic items-center justify-center px-5 py-2.5 bg-black text-white text-[11px] font-medium rounded-full hover:bg-gray-800 transition-colors"
-          >
-            Start a Project
-          </a>
+    <section class="scene" id="top">
+      <div class="stop" style="top: 0"></div>
+      <div class="stop" style="top: 100svh"></div>
+      <div class="pin">
+        <div class="frame">
+          <i></i><i></i><i></i><i></i>
+          <div class="tc"><b></b><span id="tc">00:00:00:00</span></div>
+        </div>
+        <div class="cue">아래로 스크롤<i></i></div>
+        <div class="hero">
+          <h1>Beyond<br />the frame.</h1>
+          <p>
+            예배를 기록하고, 이야기를 전하며,<br />미디어로 공동체를 연결합니다.
+          </p>
         </div>
       </div>
-    </header>
-
-    <!-- =====================================
-       HERO
-  ====================================== -->
-
-    <main>
-      <section
-        id="home"
-        class="relative min-h-screen pt-[76px] overflow-hidden hero-grid flex items-center"
-      >
-        <div id="hero-orb" class="hero-orb"></div>
-
-        <div class="max-w-[1440px] w-full mx-auto px-6 md:px-10 py-28 md:py-40">
-          <div class="max-w-[1180px]">
-            <p
-              class="text-[10px] md:text-[11px] font-medium tracking-[0.18em] text-gray-400 mb-8"
-            >
-              MEDIA PRODUCTION · CREATIVE · VISUAL
-            </p>
-
-            <h1
-              class="text-[17vw] sm:text-[12vw] md:text-[9.5vw] lg:text-[8.8vw] font-semibold leading-[0.92] tracking-[-0.045em]"
-            >
-              <span class="hero-word" style="animation-delay: 0.05s">
-                Ideas into
-              </span>
-
-              <br />
-
-              <span class="hero-word" style="animation-delay: 0.16s">
-                visuals.
-              </span>
-            </h1>
-
-            <div class="mt-10 md:mt-14 max-w-[560px]">
-              <p
-                class="text-[15px] md:text-[17px] text-gray-500 leading-[1.8] tracking-[-0.012em]"
-              >
-                We turn ideas into visual experiences through video,
-                photography, audio, and digital media.
-              </p>
-            </div>
-
-            <div class="mt-9 flex flex-wrap items-center gap-3">
-              <a
-                href="#works"
-                class="magnetic inline-flex items-center justify-center rounded-full bg-black text-white px-6 py-3.5 text-[12px] font-medium hover:bg-gray-800 transition-colors"
-              >
-                View Works
-              </a>
-
-              <a
-                href="#about"
-                class="magnetic inline-flex items-center justify-center rounded-full border border-gray-300 px-6 py-3.5 text-[12px] font-medium hover:border-black transition-colors"
-              >
-                About YC Media
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <div
-          class="absolute bottom-8 left-6 md:left-10 text-[9px] tracking-[0.15em] text-gray-400"
-        >
-          SCROLL TO EXPLORE
-        </div>
-      </section>
-
-      <!-- =====================================
-         MARQUEE
-    ====================================== -->
-
-      <section class="border-y border-gray-200 py-6 overflow-hidden">
-        <div class="marquee">
-          <div id="marquee-track" class="marquee-track">
-            <span>VIDEO PRODUCTION</span>
-            <span class="dot">✦</span>
-
-            <span>PHOTOGRAPHY</span>
-            <span class="dot">✦</span>
-
-            <span>AUDIO PRODUCTION</span>
-            <span class="dot">✦</span>
-
-            <span>LIVE PRODUCTION</span>
-            <span class="dot">✦</span>
-
-            <span>MOTION &amp; DESIGN</span>
-            <span class="dot">✦</span>
-
-            <span>CONTENT PRODUCTION</span>
-            <span class="dot">✦</span>
-          </div>
-        </div>
-      </section>
-
-      <!-- =====================================
-         ABOUT
-    ====================================== -->
-
-      <section id="about" class="py-28 md:py-40">
-        <div class="max-w-[1440px] mx-auto px-6 md:px-10">
-          <div class="grid md:grid-cols-12 gap-12 md:gap-8">
-            <div class="md:col-span-3 reveal">
-              <p
-                class="text-[10px] font-medium tracking-[0.16em] text-gray-400"
-              >
-                01 / ABOUT
-              </p>
-            </div>
-
-            <div class="md:col-span-8 md:col-start-5 reveal">
-              <h2
-                class="text-[11vw] md:text-[6.5vw] font-semibold leading-[1.2] tracking-[-0.035em]"
-              >
-                We make<br />
-                ideas tangible.
-              </h2>
-
-              <p
-                class="mt-10 max-w-[720px] text-[15px] md:text-[17px] text-gray-500 leading-[1.8] tracking-[-0.01em]"
-              >
-                From the first idea to the final frame, we connect the entire
-                process — from planning and production to editing, design, and
-                sound.
-                <br /><br />
-                We use technology as a means, not an end, focusing first on what
-                should be shown and what should be communicated.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- =====================================
-         SERVICES
-    ====================================== -->
-
-      <section class="border-t border-gray-200">
-        <div class="max-w-[1440px] mx-auto px-6 md:px-10">
-          <div class="grid md:grid-cols-12 gap-12 md:gap-8 py-28 md:py-40">
-            <div class="md:col-span-3 reveal">
-              <p
-                class="text-[10px] font-medium tracking-[0.16em] text-gray-400"
-              >
-                02 / SERVICES
-              </p>
-            </div>
-
-            <div class="md:col-span-8 md:col-start-5">
-              <!-- Service 01 -->
-
-              <div
-                class="service-item reveal border-t border-gray-200 py-8 md:py-10"
-              >
-                <div class="flex items-start justify-between gap-8">
-                  <div>
-                    <div class="flex items-center gap-4 mb-4">
-                      <span class="text-[10px] text-gray-400"> 01 </span>
-
-                      <h3
-                        class="text-[25px] md:text-[32px] font-semibold tracking-[-0.025em] leading-[1.35]"
-                      >
-                        Video Production
-                      </h3>
-                    </div>
-
-                    <p
-                      class="max-w-[560px] text-[14px] md:text-[15px] text-gray-500 leading-[1.75] tracking-[-0.01em]"
-                    >
-                      From planning and filming to editing and color grading, we
-                      create video content tailored to its purpose.
-                    </p>
-                  </div>
-
-                  <span class="service-arrow text-gray-400 text-xl"> ↗ </span>
-                </div>
-              </div>
-
-              <!-- Service 02 -->
-
-              <div
-                class="service-item reveal border-t border-gray-200 py-8 md:py-10"
-              >
-                <div class="flex items-start justify-between gap-8">
-                  <div>
-                    <div class="flex items-center gap-4 mb-4">
-                      <span class="text-[10px] text-gray-400"> 02 </span>
-
-                      <h3
-                        class="text-[25px] md:text-[32px] font-semibold tracking-[-0.025em] leading-[1.35]"
-                      >
-                        Photography
-                      </h3>
-                    </div>
-
-                    <p
-                      class="max-w-[560px] text-[14px] md:text-[15px] text-gray-500 leading-[1.75] tracking-[-0.01em]"
-                    >
-                      We capture moments and atmosphere through photography for
-                      brands, spaces, events, and people.
-                    </p>
-                  </div>
-
-                  <span class="service-arrow text-gray-400 text-xl"> ↗ </span>
-                </div>
-              </div>
-
-              <!-- Service 03 -->
-
-              <div
-                class="service-item reveal border-t border-gray-200 py-8 md:py-10"
-              >
-                <div class="flex items-start justify-between gap-8">
-                  <div>
-                    <div class="flex items-center gap-4 mb-4">
-                      <span class="text-[10px] text-gray-400"> 03 </span>
-
-                      <h3
-                        class="text-[25px] md:text-[32px] font-semibold tracking-[-0.025em] leading-[1.35]"
-                      >
-                        Audio Production
-                      </h3>
-                    </div>
-
-                    <p
-                      class="max-w-[560px] text-[14px] md:text-[15px] text-gray-500 leading-[1.75] tracking-[-0.01em]"
-                    >
-                      From recording and editing to mixing and sound design, we
-                      create the sound that completes the visual.
-                    </p>
-                  </div>
-
-                  <span class="service-arrow text-gray-400 text-xl"> ↗ </span>
-                </div>
-              </div>
-
-              <!-- Service 04 -->
-
-              <div
-                class="service-item reveal border-t border-gray-200 py-8 md:py-10"
-              >
-                <div class="flex items-start justify-between gap-8">
-                  <div>
-                    <div class="flex items-center gap-4 mb-4">
-                      <span class="text-[10px] text-gray-400"> 04 </span>
-
-                      <h3
-                        class="text-[25px] md:text-[32px] font-semibold tracking-[-0.025em] leading-[1.35]"
-                      >
-                        Live Production
-                      </h3>
-                    </div>
-
-                    <p
-                      class="max-w-[560px] text-[14px] md:text-[15px] text-gray-500 leading-[1.75] tracking-[-0.01em]"
-                    >
-                      We build production environments for live events, on-site
-                      filming, and real-time streaming.
-                    </p>
-                  </div>
-
-                  <span class="service-arrow text-gray-400 text-xl"> ↗ </span>
-                </div>
-              </div>
-
-              <!-- Service 05 -->
-
-              <div
-                class="service-item reveal border-t border-gray-200 py-8 md:py-10"
-              >
-                <div class="flex items-start justify-between gap-8">
-                  <div>
-                    <div class="flex items-center gap-4 mb-4">
-                      <span class="text-[10px] text-gray-400"> 05 </span>
-
-                      <h3
-                        class="text-[25px] md:text-[32px] font-semibold tracking-[-0.025em] leading-[1.35]"
-                      >
-                        Motion &amp; Design
-                      </h3>
-                    </div>
-
-                    <p
-                      class="max-w-[560px] text-[14px] md:text-[15px] text-gray-500 leading-[1.75] tracking-[-0.01em]"
-                    >
-                      Through typography, motion graphics, and visual design, we
-                      strengthen the visual identity of every project.
-                    </p>
-                  </div>
-
-                  <span class="service-arrow text-gray-400 text-xl"> ↗ </span>
-                </div>
-              </div>
-
-              <!-- Service 06 -->
-
-              <div
-                class="service-item reveal border-t border-b border-gray-200 py-8 md:py-10"
-              >
-                <div class="flex items-start justify-between gap-8">
-                  <div>
-                    <div class="flex items-center gap-4 mb-4">
-                      <span class="text-[10px] text-gray-400"> 06 </span>
-
-                      <h3
-                        class="text-[25px] md:text-[32px] font-semibold tracking-[-0.025em] leading-[1.35]"
-                      >
-                        Content Production
-                      </h3>
-                    </div>
-
-                    <p
-                      class="max-w-[560px] text-[14px] md:text-[15px] text-gray-500 leading-[1.75] tracking-[-0.01em]"
-                    >
-                      We create content in various formats designed for digital
-                      platforms and social media.
-                    </p>
-                  </div>
-
-                  <span class="service-arrow text-gray-400 text-xl"> ↗ </span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- =====================================
-         STATS
-    ====================================== -->
-
-      <section class="border-t border-gray-200">
-        <div class="max-w-[1440px] mx-auto px-6 md:px-10 py-24 md:py-32">
-          <div class="grid grid-cols-2 md:grid-cols-4 gap-y-14 md:gap-8">
-            <div class="reveal">
-              <p class="text-[11px] text-gray-400 mb-4">Projects</p>
-
-              <p
-                class="counter text-[52px] md:text-[64px] font-semibold leading-none tracking-[-0.04em]"
-                data-target="24"
-              >
-                0
-              </p>
-            </div>
-
-            <div class="reveal">
-              <p class="text-[11px] text-gray-400 mb-4">Services</p>
-
-              <p
-                class="counter text-[52px] md:text-[64px] font-semibold leading-none tracking-[-0.04em]"
-                data-target="6"
-              >
-                0
-              </p>
-            </div>
-
-            <div class="reveal">
-              <p class="text-[11px] text-gray-400 mb-4">Collaborators</p>
-
-              <p
-                class="counter text-[52px] md:text-[64px] font-semibold leading-none tracking-[-0.04em]"
-                data-target="12"
-              >
-                0
-              </p>
-            </div>
-
-            <div class="reveal">
-              <p class="text-[11px] text-gray-400 mb-4">Years of Experience</p>
-
-              <p
-                class="counter text-[52px] md:text-[64px] font-semibold leading-none tracking-[-0.04em]"
-                data-target="8"
-              >
-                0
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ================================
-         WORKS
-    ================================= -->
-
-      <section id="works" class="py-32 md:py-44">
-        <div class="max-w-7xl mx-auto px-6 lg:px-8">
-          <div class="flex items-end justify-between mb-14">
-            <div class="reveal">
-              <p
-                class="text-xs tracking-[0.2em] font-semibold text-gray-400 mb-4"
-              >
-                03 / SELECTED WORKS
-              </p>
-
-              <h2 class="text-4xl md:text-5xl font-semibold tracking-tight">
-                Selected works.
-              </h2>
-            </div>
-
-            <a
-              href="#"
-              class="hidden md:block text-sm font-medium hover:underline reveal"
-            >
-              View all works →
-            </a>
-          </div>
-
-          <div class="grid md:grid-cols-2 gap-x-6 gap-y-16">
-            <!-- Project 01 -->
-
-            <a href="#" class="work-card reveal group" data-cursor="VIEW">
-              <div
-                class="relative aspect-[16/10] rounded-2xl overflow-hidden bg-gray-100"
-              >
-                <div
-                  class="work-image absolute inset-0 bg-gradient-to-br from-gray-200 via-gray-100 to-gray-300"
-                ></div>
-
-                <div
-                  class="work-overlay absolute inset-0 bg-black/30 flex items-center justify-center"
-                >
-                  <span
-                    class="px-5 py-2.5 rounded-full bg-white text-black text-xs font-semibold"
-                  >
-                    VIEW PROJECT
-                  </span>
-                </div>
-              </div>
-
-              <div class="mt-5 flex justify-between items-start">
-                <div>
-                  <h3 class="font-semibold text-lg">Project One</h3>
-
-                  <p class="mt-1 text-sm text-gray-400">Film · Production</p>
-                </div>
-
-                <span class="text-gray-400"> 01 </span>
-              </div>
-            </a>
-
-            <!-- Project 02 -->
-
-            <a
-              href="#"
-              class="work-card reveal reveal-delay-1 group md:mt-20"
-              data-cursor="VIEW"
-            >
-              <div
-                class="relative aspect-[16/10] rounded-2xl overflow-hidden bg-gray-100"
-              >
-                <div
-                  class="work-image absolute inset-0 bg-gradient-to-br from-gray-300 via-gray-100 to-gray-200"
-                ></div>
-
-                <div
-                  class="work-overlay absolute inset-0 bg-black/30 flex items-center justify-center"
-                >
-                  <span
-                    class="px-5 py-2.5 rounded-full bg-white text-black text-xs font-semibold"
-                  >
-                    VIEW PROJECT
-                  </span>
-                </div>
-              </div>
-
-              <div class="mt-5 flex justify-between items-start">
-                <div>
-                  <h3 class="font-semibold text-lg">Project Two</h3>
-
-                  <p class="mt-1 text-sm text-gray-400">
-                    Photography · Campaign
-                  </p>
-                </div>
-
-                <span class="text-gray-400"> 02 </span>
-              </div>
-            </a>
-
-            <!-- Project 03 -->
-
-            <a href="#" class="work-card reveal group" data-cursor="VIEW">
-              <div
-                class="relative aspect-[16/10] rounded-2xl overflow-hidden bg-gray-100"
-              >
-                <div
-                  class="work-image absolute inset-0 bg-gradient-to-br from-gray-100 via-gray-300 to-gray-200"
-                ></div>
-
-                <div
-                  class="work-overlay absolute inset-0 bg-black/30 flex items-center justify-center"
-                >
-                  <span
-                    class="px-5 py-2.5 rounded-full bg-white text-black text-xs font-semibold"
-                  >
-                    VIEW PROJECT
-                  </span>
-                </div>
-              </div>
-
-              <div class="mt-5 flex justify-between items-start">
-                <div>
-                  <h3 class="font-semibold text-lg">Project Three</h3>
-
-                  <p class="mt-1 text-sm text-gray-400">Live · Broadcast</p>
-                </div>
-
-                <span class="text-gray-400"> 03 </span>
-              </div>
-            </a>
-
-            <!-- Project 04 -->
-
-            <a
-              href="#"
-              class="work-card reveal reveal-delay-1 group md:mt-20"
-              data-cursor="VIEW"
-            >
-              <div
-                class="relative aspect-[16/10] rounded-2xl overflow-hidden bg-gray-100"
-              >
-                <div
-                  class="work-image absolute inset-0 bg-gradient-to-br from-gray-200 via-gray-300 to-gray-100"
-                ></div>
-
-                <div
-                  class="work-overlay absolute inset-0 bg-black/30 flex items-center justify-center"
-                >
-                  <span
-                    class="px-5 py-2.5 rounded-full bg-white text-black text-xs font-semibold"
-                  >
-                    VIEW PROJECT
-                  </span>
-                </div>
-              </div>
-
-              <div class="mt-5 flex justify-between items-start">
-                <div>
-                  <h3 class="font-semibold text-lg">Project Four</h3>
-
-                  <p class="mt-1 text-sm text-gray-400">Motion · Design</p>
-                </div>
-
-                <span class="text-gray-400"> 04 </span>
-              </div>
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <!-- =====================================
-         APPROACH
-    ====================================== -->
-
-      <section id="team" class="bg-black text-white">
-        <div class="max-w-[1440px] mx-auto px-6 md:px-10 py-28 md:py-40">
-          <div class="grid md:grid-cols-12 gap-12 md:gap-8">
-            <div class="md:col-span-3 reveal">
-              <p
-                class="text-[10px] font-medium tracking-[0.16em] text-gray-500"
-              >
-                04 / APPROACH
-              </p>
-            </div>
-
-            <div class="md:col-span-8 md:col-start-5 reveal">
-              <h2
-                class="text-[11vw] md:text-[5.5vw] font-semibold leading-[1.02] tracking-[-0.045em]"
-              >
-                Technology is a tool.<br />
-                Story comes first.
-              </h2>
-
-              <p
-                class="mt-12 max-w-[680px] text-[15px] md:text-[17px] text-gray-400 leading-[1.8] tracking-[-0.01em]"
-              >
-                The most expensive equipment or the newest technology does not
-                guarantee a better result.
-                <br /><br />
-                We start by asking why a scene is necessary and what it needs to
-                communicate. Then we choose the technology and approach that
-                best serves that purpose.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- =====================================
-         CONTACT
-    ====================================== -->
-
-      <section id="contact" class="border-b border-gray-200">
-        <div class="max-w-[1440px] mx-auto px-6 md:px-10 py-28 md:py-40">
-          <div class="max-w-[1000px] reveal">
-            <p
-              class="text-[10px] font-medium tracking-[0.16em] text-gray-400 mb-8"
-            >
-              05 / CONTACT
-            </p>
-
-            <h2
-              class="text-[12vw] md:text-[7vw] font-semibold leading-[1.08] tracking-[-0.04em]"
-            >
-              Have a project<br />
-              in mind?
-            </h2>
-
-            <div class="mt-12 flex flex-wrap items-center gap-4">
-              <a
-                href="mailto:hello@yc.media"
-                class="magnetic inline-flex items-center justify-center rounded-full bg-black text-white px-7 py-4 text-[12px] font-medium hover:bg-gray-800 transition-colors"
-              >
-                Start a Project
-              </a>
-
-              <a
-                href="mailto:hello@yc.media"
-                class="text-[13px] text-gray-500 hover:text-black transition-colors"
-              >
-                hello@yc.media
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <!-- =====================================
-       FOOTER
-  ====================================== -->
-
-    <footer>
-      <div class="max-w-[1440px] mx-auto px-6 md:px-10 py-10">
-        <div
-          class="flex flex-col md:flex-row md:items-end justify-between gap-10"
-        >
+    </section>
+
+    <section class="scene" id="about">
+      <div class="pin">
+        <h2 id="say">
+          우리는 미디어를 통해 예배와 공동체의 이야기를 만듭니다.
+        </h2>
+        <p>
+          YCMedia는 천안아산제자청소년교회의 미디어 사역팀입니다. 영상과 사진,
+          디자인과 방송을 통해 예배의 순간을 기록하고 복음의 메시지를 더 많은
+          사람에게 전합니다.
+        </p>
+      </div>
+    </section>
+
+    <section class="scene" id="work">
+      <div class="pin">
+        <div class="shot on">
           <div>
-            <div class="flex items-center gap-3 mb-4">
-              <div
-                class="w-8 h-8 rounded-full bg-black text-white flex items-center justify-center text-[10px] font-semibold"
-              >
-                YC
-              </div>
-
-              <span class="text-[14px] font-semibold tracking-[-0.025em]">
-                YC Media
-              </span>
-            </div>
-
-            <p class="text-[12px] text-gray-400">Ideas into visuals.</p>
+            <h3>Video</h3>
+            <p>영상 · 사진</p>
+            <ul>
+              <li>기획 · 촬영 · 연출</li>
+              <li>영상 편집 · 후반 작업</li>
+              <li>사진 · 영상 콘텐츠 제작</li>
+            </ul>
           </div>
-
-          <div class="flex items-center gap-6">
-            <a
-              href="#"
-              class="text-[11px] text-gray-400 hover:text-black transition-colors"
-            >
-              Instagram
-            </a>
-
-            <a
-              href="#"
-              class="text-[11px] text-gray-400 hover:text-black transition-colors"
-            >
-              YouTube
-            </a>
-
-            <a
-              href="mailto:hello@yc.media"
-              class="text-[11px] text-gray-400 hover:text-black transition-colors"
-            >
-              Email
-            </a>
+          <div class="art" aria-hidden="true">
+            <div class="clips">
+              <div></div>
+              <div></div>
+              <div></div>
+            </div>
+            <span class="head"></span>
           </div>
         </div>
-
-        <div
-          class="mt-12 pt-6 border-t border-gray-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
-        >
-          <p class="text-[10px] text-gray-400">
-            © 2026 YC Media. All rights reserved.
-          </p>
-
-          <p class="text-[10px] text-gray-400">
-            MEDIA PRODUCTION · CREATIVE · VISUAL
-          </p>
+        <div class="shot">
+          <div>
+            <h3>Design</h3>
+            <p>그래픽 · 비주얼</p>
+            <ul>
+              <li>그래픽 · 편집 디자인</li>
+              <li>포스터 · 홍보물</li>
+              <li>썸네일 · 타이포그래피</li>
+            </ul>
+          </div>
+          <div class="art" aria-hidden="true">
+            <div class="shape a"></div>
+            <div class="shape b"></div>
+            <div class="shape c"></div>
+          </div>
+        </div>
+        <div class="shot">
+          <div>
+            <h3>Live</h3>
+            <p>방송 · 음향 · 기술</p>
+            <ul>
+              <li>방송 시스템 · 장비 관리</li>
+              <li>음향 · 믹싱</li>
+              <li>OBS · 스트리밍</li>
+            </ul>
+          </div>
+          <div class="art" aria-hidden="true">
+            <div class="meter"></div>
+            <span class="air">ON AIR</span>
+          </div>
+        </div>
+        <div class="tabs" aria-hidden="true">
+          <span></span><span></span><span></span>
         </div>
       </div>
+    </section>
+
+    <section class="scene" id="story">
+      <div class="pin">
+        <h2>More than media.</h2>
+        <h2>A story of worship.</h2>
+      </div>
+    </section>
+
+    <footer id="contact">
+      <h2>Let’s connect.</h2>
+      <p>YCMedia와 함께하는 이야기를 시작해 보세요.</p>
+      <a
+        class="btn"
+        href="https://www.youtube.com/@YouthChurchMedia"
+        target="_blank"
+        rel="noopener"
+        >YouTube 채널 보기</a
+      >
+      <small>© 2026 Youth Church Media. All rights reserved.</small>
     </footer>
 
-    <!-- =====================================
-       SCRIPT
-  ====================================== -->
-
     <script>
-      /* --------------------------------
-       Scroll Progress
-    -------------------------------- */
-
-      const progress = document.getElementById('scroll-progress');
-
-      function updateScrollProgress() {
-        const scrollTop = window.scrollY;
-
-        const documentHeight =
-          document.documentElement.scrollHeight - window.innerHeight;
-
-        const percentage =
-          documentHeight > 0 ? (scrollTop / documentHeight) * 100 : 0;
-
-        progress.style.width = `${percentage}%`;
-      }
-
-      window.addEventListener('scroll', updateScrollProgress, {
-        passive: true,
-      });
-
-      updateScrollProgress();
-
-      /* --------------------------------
-       Cursor
-    -------------------------------- */
-
-      const cursor = document.querySelector('.cursor');
-
-      let cursorX = 0;
-      let cursorY = 0;
-      let targetX = 0;
-      let targetY = 0;
-
-      if (window.matchMedia('(pointer: fine)').matches) {
-        window.addEventListener('mousemove', event => {
-          targetX = event.clientX;
-
-          targetY = event.clientY;
-        });
-
-        function animateCursor() {
-          cursorX += (targetX - cursorX) * 0.15;
-
-          cursorY += (targetY - cursorY) * 0.15;
-
-          cursor.style.left = `${cursorX}px`;
-
-          cursor.style.top = `${cursorY}px`;
-
-          requestAnimationFrame(animateCursor);
-        }
-
-        animateCursor();
-
-        document.querySelectorAll('a, button, .work-card').forEach(element => {
-          element.addEventListener('mouseenter', () => {
-            cursor.classList.add('active');
-          });
-
-          element.addEventListener('mouseleave', () => {
-            cursor.classList.remove('active');
-          });
-        });
-      }
-
-      /* --------------------------------
-       Hero Orb
-    -------------------------------- */
-
-      const heroOrb = document.getElementById('hero-orb');
-
-      window.addEventListener('mousemove', event => {
-        const x = (event.clientX / window.innerWidth - 0.5) * 80;
-
-        const y = (event.clientY / window.innerHeight - 0.5) * 80;
-
-        heroOrb.style.left = `calc(50% + ${x}px)`;
-
-        heroOrb.style.top = `calc(50% + ${y}px)`;
-      });
-
-      /* --------------------------------
-       Scroll Reveal
-    -------------------------------- */
-
-      const revealElements = document.querySelectorAll('.reveal');
-
-      const revealObserver = new IntersectionObserver(
-        entries => {
-          entries.forEach(entry => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('visible');
-
-              revealObserver.unobserve(entry.target);
-            }
-          });
-        },
-        {
-          threshold: 0.12,
-        },
-      );
-
-      revealElements.forEach(element => {
-        revealObserver.observe(element);
-      });
-
-      /* --------------------------------
-       Magnetic Buttons
-    -------------------------------- */
-
-      document.querySelectorAll('.magnetic').forEach(element => {
-        element.addEventListener('mousemove', event => {
-          const rect = element.getBoundingClientRect();
-
-          const x = event.clientX - (rect.left + rect.width / 2);
-
-          const y = event.clientY - (rect.top + rect.height / 2);
-
-          element.style.transform = `translate(${x * 0.12}px, ${y * 0.12}px)`;
-        });
-
-        element.addEventListener('mouseleave', () => {
-          element.style.transform = 'translate(0, 0)';
-        });
-      });
-
-      /* --------------------------------
-       Counter
-    -------------------------------- */
-
-      const counters = document.querySelectorAll('.counter');
-
-      const counterObserver = new IntersectionObserver(
-        entries => {
-          entries.forEach(entry => {
-            if (!entry.isIntersecting) {
-              return;
-            }
-
-            const counter = entry.target;
-
-            const target = Number(counter.dataset.target);
-
-            const duration = 1200;
-
-            const startTime = performance.now();
-
-            function updateCounter(currentTime) {
-              const elapsed = currentTime - startTime;
-
-              const progress = Math.min(elapsed / duration, 1);
-
-              const eased = 1 - Math.pow(1 - progress, 3);
-
-              counter.textContent = Math.floor(target * eased);
-
-              if (progress < 1) {
-                requestAnimationFrame(updateCounter);
-              } else {
-                counter.textContent = target;
-              }
-            }
-
-            requestAnimationFrame(updateCounter);
-
-            counterObserver.unobserve(counter);
-          });
-        },
-        {
-          threshold: 0.6,
-        },
-      );
-
-      counters.forEach(counter => {
-        counterObserver.observe(counter);
-      });
-
-      /* --------------------------------
-       Infinite Text Marquee
-    -------------------------------- */
-
-      const marquee = document.querySelector('.marquee');
-
-      const track = document.getElementById('marquee-track');
-
-      const originalItems = [...track.children].map(item =>
-        item.cloneNode(true),
-      );
-
-      let contentWidth = 0;
-      let position = 0;
-      let lastTime = performance.now();
-
-      function setupMarquee() {
-        track.innerHTML = '';
-
-        /*
-        화면보다 충분히 긴 텍스트를
-        개별 요소 단위로 반복 생성합니다.
-      */
-
-        const targetWidth = Math.max(marquee.offsetWidth * 2.5, 1800);
-
-        while (track.scrollWidth < targetWidth) {
-          originalItems.forEach(item => {
-            track.appendChild(item.cloneNode(true));
-          });
-        }
-
-        /*
-        한 사이클의 실제 너비.
-        원본 텍스트 묶음 하나가 아니라
-        현재 생성된 첫 번째 반복 단위의 너비를 사용합니다.
-      */
-
-        const firstCycle = document.createElement('div');
-
-        firstCycle.style.display = 'inline-flex';
-
-        firstCycle.style.alignItems = 'center';
-
-        firstCycle.style.width = 'max-content';
-
-        firstCycle.style.position = 'absolute';
-
-        firstCycle.style.visibility = 'hidden';
-
-        originalItems.forEach(item => {
-          firstCycle.appendChild(item.cloneNode(true));
-        });
-
-        document.body.appendChild(firstCycle);
-
-        contentWidth = firstCycle.getBoundingClientRect().width;
-
-        firstCycle.remove();
-
-        position = 0;
-
-        track.style.transform = 'translate3d(0, 0, 0)';
-      }
-
-      function animateMarquee(time) {
-        const delta = time - lastTime;
-
-        lastTime = time;
-
-        const speed = 42;
-
-        position -= (speed * delta) / 1000;
-
-        if (Math.abs(position) >= contentWidth) {
-          position += contentWidth;
-        }
-
-        track.style.transform = `translate3d(${position}px, 0, 0)`;
-
-        requestAnimationFrame(animateMarquee);
-      }
-
-      setupMarquee();
-
-      window.addEventListener('resize', setupMarquee);
-
-      requestAnimationFrame(animateMarquee);
-
-      /* --------------------------------
-       Smooth Anchor Offset
-    -------------------------------- */
-
-      document.querySelectorAll('a[href^="#"]').forEach(link => {
-        link.addEventListener('click', event => {
-          const targetId = link.getAttribute('href');
-
-          if (!targetId || targetId === '#') {
-            return;
+      const $ = s => document.querySelectorAll(s);
+      const say = document.getElementById('say');
+      say.innerHTML = say.textContent
+        .split(' ')
+        .map(w => '<span>' + w + '</span>')
+        .join(' ');
+      const words = $('#say span'),
+        shots = $('.shot'),
+        tabs = $('.tabs span'),
+        tc = document.getElementById('tc');
+      document.querySelector('.meter').innerHTML = [
+        40, 65, 52, 80, 60, 88, 45, 72, 58, 35,
+      ]
+        .map(h => `<i style="--h:${h}"></i>`)
+        .join('');
+      const clamp = v => Math.min(1, Math.max(0, v));
+      function update() {
+        $('.scene').forEach(el => {
+          const r = el.getBoundingClientRect(),
+            long = el.id !== '';
+          const p = clamp(
+            long
+              ? -r.top / (r.height - innerHeight || 1)
+              : 1 - r.top / innerHeight,
+          );
+          el.style.setProperty('--p', p.toFixed(4));
+          if (el.id === 'top') {
+            const f = Math.floor(p * 900),
+              z = n => String(n).padStart(2, '0');
+            tc.textContent = `00:00:${z(Math.floor(f / 30))}:${z(f % 30)}`;
           }
-
-          const target = document.querySelector(targetId);
-
-          if (!target) {
-            return;
+          if (el.id === 'about')
+            words.forEach((w, i) =>
+              w.classList.toggle('on', i < p * 1.15 * words.length),
+            );
+          if (el.id === 'work') {
+            const n = Math.min(2, Math.floor(p * 3));
+            shots.forEach((s, i) => {
+              s.classList.toggle('on', i === n);
+              s.style.setProperty('--s', clamp(p * 3 - i));
+            });
+            tabs.forEach((t, i) =>
+              t.style.setProperty('--f', clamp(p * 3 - i)),
+            );
           }
-
-          event.preventDefault();
-
-          const headerHeight = 76;
-
-          const targetPosition =
-            target.getBoundingClientRect().top + window.scrollY - headerHeight;
-
-          window.scrollTo({
-            top: targetPosition,
-
-            behavior: 'smooth',
-          });
         });
-      });
+      }
+      let wait = false;
+      const tick = () => {
+        if (!wait) {
+          wait = true;
+          requestAnimationFrame(() => {
+            update();
+            wait = false;
+          });
+        }
+      };
+      addEventListener('scroll', tick, { passive: true });
+      addEventListener('resize', tick);
+      update();
     </script>
   </body>
 </html>
