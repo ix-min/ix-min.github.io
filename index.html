@@ -6,7 +6,7 @@
       name="viewport"
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
-    <title>YCMedia 청소년교회 미디어팀</title>
+    <title>YCMedia 청소년교회 미디어팀 (연속 전환)</title>
     <meta
       name="claude:search"
       content="천안아산 제자청소년교회 미디어팀 YCMedia 소개 페이지. 스크롤하면 뷰파인더 프레임이 화면 밖으로 확장되고 영상, 디자인, 방송 사역 장면이 차례로 움직인다. 남색 무대 조명 분위기의 스크롤 애니메이션 원페이지 사이트."
@@ -265,7 +265,7 @@
       }
       #about h2 span {
         opacity: 0.13;
-        transition: opacity 0.25s;
+        transition: opacity 0.8s ease;
       }
       #about h2 span.on {
         opacity: 1;
@@ -292,8 +292,8 @@
         opacity: 0;
         visibility: hidden;
         transition:
-          opacity 0.45s,
-          visibility 0.45s;
+          opacity 1s ease-in-out,
+          visibility 1s;
       }
       .shot.on {
         opacity: 1;
@@ -654,6 +654,41 @@
           margin-top: 28px;
         }
       }
+      /* flow */
+      html.flow {
+        scroll-snap-type: none;
+        scroll-behavior: auto;
+      }
+      .flow #track {
+        height: 860vh;
+        position: relative;
+      }
+      .flow .scene .stop {
+        display: none;
+      }
+      .flow .layer {
+        position: fixed;
+        inset: 0;
+        height: auto !important;
+        min-height: 0;
+        overflow: hidden;
+      }
+      .flow #top,
+      .flow #work {
+        background: var(--stage);
+      }
+      .flow .pin {
+        position: absolute;
+        inset: 0;
+        height: auto;
+        filter: blur(var(--b, 0px));
+      }
+      .flow footer > * {
+        filter: blur(var(--b, 0px));
+      }
+      .flow footer > a {
+        pointer-events: auto;
+      }
     </style>
   </head>
   <body>
@@ -753,73 +788,231 @@
     </section>
 
     <footer id="contact">
-      <h2>Let’s connect.</h2>
-      <p>YCMedia와 함께하는 이야기를 시작해 보세요.</p>
+      <h2>Create with us.</h2>
+      <p>YCMedia에서 당신의 재능으로 함께 예배해요.</p>
       <a
         class="btn"
-        href="https://www.youtube.com/@YouthChurchMedia"
+        href="https://forms.gle/KtxbkrgDxtnqN9H67"
         target="_blank"
         rel="noopener"
-        >YouTube 채널 보기</a
+        >미디어팀 지원하기</a
       >
       <small>© 2026 Youth Church Media. All rights reserved.</small>
     </footer>
 
+    <div id="track">
+      <div class="stop" style="top: 0"></div>
+      <div class="stop" style="top: 65vh; height: 795vh"></div>
+    </div>
     <script>
       const $ = s => document.querySelectorAll(s);
-      const say = document.getElementById('say');
-      say.innerHTML = say.textContent
-        .split(' ')
-        .map(w => '<span>' + w + '</span>')
-        .join(' ');
-      const words = $('#say span'),
-        shots = $('.shot'),
-        tabs = $('.tabs span');
-      document.querySelector('.meter').innerHTML = [
-        40, 65, 52, 80, 60, 88, 45, 72, 58, 35,
-      ]
-        .map(h => `<i style="--h:${h}"></i>`)
-        .join('');
-      const clamp = v => Math.min(1, Math.max(0, v));
-      function update() {
-        $('.scene').forEach(el => {
-          const r = el.getBoundingClientRect(),
-            long = el.id !== '';
-          const p = clamp(
-            long
-              ? -r.top / (r.height - innerHeight || 1)
-              : 1 - r.top / innerHeight,
-          );
-          el.style.setProperty('--p', p.toFixed(4));
-          if (el.id === 'about')
-            words.forEach((w, i) =>
-              w.classList.toggle('on', i < p * 1.15 * words.length),
-            );
-          if (el.id === 'work') {
-            const n = Math.min(2, Math.floor(p * 3));
-            shots.forEach((s, i) => {
-              s.classList.toggle('on', i === n);
-              s.style.setProperty('--s', clamp(p * 3 - i));
-            });
-            tabs.forEach((t, i) =>
-              t.style.setProperty('--f', clamp(p * 3 - i)),
-            );
-          }
-        });
-      }
-      let wait = false;
-      const tick = () => {
-        if (!wait) {
-          wait = true;
-          requestAnimationFrame(() => {
-            update();
-            wait = false;
+      if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
+        document.documentElement.classList.add('flow');
+        const say = document.getElementById('say');
+        say.innerHTML = say.textContent
+          .split(' ')
+          .map(w => '<span>' + w + '</span>')
+          .join(' ');
+        const words = $('#say span'),
+          shots = $('.shot'),
+          tabs = $('.tabs span');
+        document.querySelector('.meter').innerHTML = [
+          40, 65, 52, 80, 60, 88, 45, 72, 58, 35,
+        ]
+          .map(h => `<i style="--h:${h}"></i>`)
+          .join('');
+        const L = ['top', 'about', 'work', 'story', 'contact'].map(id =>
+          document.getElementById(id),
+        );
+        L.forEach(e => e.classList.add('layer'));
+        const start = [-9, 1, 2.6, 5.6, 6.6],
+          clamp = v => Math.min(1, Math.max(0, v));
+        const target = () =>
+          clamp(
+            scrollY /
+              (document.documentElement.scrollHeight - innerHeight || 1),
+          ) * 7.6;
+        let t = target(),
+          running = false;
+        function draw() {
+          const a = start.map(v => {
+            const k = clamp((t - v + 0.35) / 0.7);
+            return k * k * (3 - 2 * k);
           });
+          L.forEach((el, i) => {
+            const next = a[i + 1] || 0;
+            el.style.opacity = a[i];
+            el.style.setProperty(
+              '--b',
+              ((1 - a[i] + next) * 14).toFixed(2) + 'px',
+            );
+            el.style.visibility = a[i] > 0 && next < 1 ? 'visible' : 'hidden';
+          });
+          L[0].style.setProperty('--p', clamp(t));
+          words.forEach((w, i) =>
+            w.classList.toggle('on', i < clamp((t - 1.3) / 1) * words.length),
+          );
+          const p = clamp((t - 2.95) / 2.2),
+            n = Math.min(2, Math.floor(p * 3));
+          shots.forEach((e, i) => {
+            e.classList.toggle('on', i === n);
+            e.style.setProperty('--s', clamp(p * 3 - i));
+          });
+          tabs.forEach((e, i) => e.style.setProperty('--f', clamp(p * 3 - i)));
+          const k = clamp((t - 5.25) / 1.2),
+            ease = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(2 - 2 * k, 3) / 2;
+          L[3].style.setProperty('--p', ease / 1.3);
         }
-      };
-      addEventListener('scroll', tick, { passive: true });
-      addEventListener('resize', tick);
-      update();
+        function step() {
+          const g = target();
+          t += (g - t) * 0.08;
+          if (Math.abs(g - t) < 0.002) t = g;
+          draw();
+          running = t !== g;
+          if (running) requestAnimationFrame(step);
+        }
+        const kick = () => {
+          if (!running) {
+            running = true;
+            requestAnimationFrame(step);
+          }
+        };
+        addEventListener('scroll', kick, { passive: true });
+        addEventListener('resize', kick);
+        draw();
+        document.querySelector('nav a').addEventListener('click', e => {
+          e.preventDefault();
+          stop();
+          scrollTo(0, 0);
+        });
+        // 포수 방식: 첫 스크롤의 속도를 받아 지정 속도로 서서히 맞춘다
+        let auto = 0,
+          y = 0,
+          v = 0,
+          last = 0,
+          since = 0,
+          wheelAt = 0,
+          armed = scrollY < 4,
+          ty = 0,
+          tv = 0,
+          tt = 0;
+        const S = [
+          [0, 0.35],
+          [1, 0.17],
+          [2.3, 0.15],
+          [2.7, 0.3],
+          [3.6, 0.17],
+          [4.1, 0.24],
+          [4.55, 0.17],
+          [5.05, 0.24],
+          [5.5, 0.2],
+          [6.5, 0.09],
+          [7, 0.26],
+          [7.6, 0.08],
+        ];
+        const speed = u => {
+          let i = 1;
+          while (i < S.length - 1 && u > S[i][0]) i++;
+          const [a, va] = S[i - 1],
+            [b, vb] = S[i],
+            k = clamp((u - a) / (b - a));
+          return va + ((vb - va) * (1 - Math.cos(Math.PI * k))) / 2;
+        };
+        const boost = u =>
+          1 +
+          1.1 *
+            [1, 2.6, 5.6, 6.6].reduce((m, c) => {
+              const d = Math.abs(u - c) / 0.45;
+              return d < 1 ? Math.max(m, (1 + Math.cos(Math.PI * d)) / 2) : m;
+            }, 0);
+        const unit = () =>
+          (document.documentElement.scrollHeight - innerHeight) / 7.6;
+        const stop = () => {
+          cancelAnimationFrame(auto);
+          auto = 0;
+        };
+        function play(now) {
+          const dt = Math.min(0.05, Math.max(0, (now - last) / 1000)),
+            U = unit(),
+            end = 7.6 * U;
+          last = now;
+          v += (speed(y / U) * boost(y / U) - v) * (1 - Math.exp(-dt / 0.7));
+          y = Math.min(end, y + v * U * dt);
+          scrollTo(0, y);
+          auto = y < end - 0.5 ? requestAnimationFrame(play) : 0;
+        }
+        function grab(v0) {
+          if (!armed || auto) return;
+          armed = false;
+          v = Math.min(1.2, Math.max(0.25, v0));
+          y = scrollY;
+          since = last = performance.now();
+          auto = requestAnimationFrame(play);
+        }
+        addEventListener(
+          'scroll',
+          () => {
+            if (scrollY < 4 && !auto) armed = true;
+          },
+          { passive: true },
+        );
+        addEventListener(
+          'wheel',
+          e => {
+            if (e.ctrlKey) return;
+            const n = performance.now(),
+              fresh = n - wheelAt > 250;
+            wheelAt = n;
+            if (e.deltaY > 0 && armed && !auto) {
+              e.preventDefault();
+              grab(((e.deltaY * (e.deltaMode ? 40 : 1)) / innerHeight) * 6);
+            } else if (auto) {
+              if (fresh && n - since > 700) stop();
+              else e.preventDefault();
+            }
+          },
+          { passive: false },
+        );
+        addEventListener(
+          'touchstart',
+          e => {
+            stop();
+            ty = e.touches[0].clientY;
+            tt = e.timeStamp;
+            tv = 0;
+          },
+          { passive: true },
+        );
+        addEventListener(
+          'touchmove',
+          e => {
+            const c = e.touches[0].clientY;
+            tv =
+              ((ty - c) / innerHeight / Math.max(8, e.timeStamp - tt)) * 1000;
+            ty = c;
+            tt = e.timeStamp;
+          },
+          { passive: true },
+        );
+        addEventListener(
+          'touchend',
+          () => {
+            if (tv > 0) grab(tv);
+          },
+          { passive: true },
+        );
+        addEventListener('keydown', e => {
+          if (
+            armed &&
+            !auto &&
+            ['ArrowDown', 'PageDown', ' '].includes(e.key)
+          ) {
+            e.preventDefault();
+            grab(0.8);
+          } else if (performance.now() - since > 700) stop();
+        });
+        addEventListener('mousedown', stop);
+      }
     </script>
   </body>
 </html>
