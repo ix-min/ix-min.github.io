@@ -11,7 +11,6 @@
       name="claude:search"
       content="천안아산 제자청소년교회 미디어팀 YCMedia 소개 페이지. 스크롤하면 뷰파인더 프레임이 화면 밖으로 확장되고 영상, 디자인, 방송 사역 장면이 차례로 움직인다. 남색 무대 조명 분위기의 스크롤 애니메이션 원페이지 사이트."
     />
-    <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#111111" />
     <meta name="description" content="YCMedia — Youth Church Media" />
@@ -582,6 +581,79 @@
           animation: none;
         }
       }
+      /* responsive */
+      h1 {
+        font-size: clamp(40px, min(13vw, 24vh), 190px);
+      }
+      #about h2 {
+        font-size: clamp(24px, min(5.2vw, 8vh), 70px);
+      }
+      .shot h3 {
+        font-size: clamp(40px, min(9vw, 15vh), 132px);
+      }
+      #story h2 {
+        font-size: clamp(32px, min(8.4vw, 17vh), 128px);
+      }
+      footer h2 {
+        font-size: clamp(40px, min(11vw, 20vh), 160px);
+      }
+      .shot {
+        padding-inline: max(7vw, calc((100% - 1500px) / 2));
+      }
+      .shape {
+        width: min(44%, 28vh);
+      }
+      @media (max-aspect-ratio: 1/1) {
+        .shot {
+          grid-template-columns: minmax(0, 1fr);
+          align-content: center;
+          gap: 24px;
+        }
+        .art {
+          height: 32vh;
+        }
+      }
+      @media (max-height: 520px) and (orientation: landscape) {
+        .shot {
+          grid-template-columns: 1fr 1fr;
+          gap: 4vw;
+          padding-block: 44px 34px;
+        }
+        .shot .art {
+          height: 60vh;
+        }
+        .shot p {
+          margin-top: 6px;
+          font-size: 15px;
+        }
+        .shot ul {
+          margin-top: 8px;
+          font-size: 13px;
+        }
+        .shot li {
+          padding: 2px 0;
+        }
+        .cue {
+          display: none;
+        }
+        .hero p {
+          margin-top: 12px;
+          font-size: 14px;
+        }
+        #about p {
+          margin-top: 14px;
+          font-size: 13px;
+        }
+        footer {
+          padding-top: 60px;
+        }
+        footer p {
+          margin: 14px 0;
+        }
+        footer small {
+          margin-top: 28px;
+        }
+      }
     </style>
   </head>
   <body>
@@ -591,10 +663,7 @@
       <div class="stop" style="top: 0"></div>
       <div class="stop" style="top: 100svh"></div>
       <div class="pin">
-        <div class="frame">
-          <i></i><i></i><i></i><i></i>
-          <div class="tc"><b></b><span id="tc">00:00:00:00</span></div>
-        </div>
+        <div class="frame"><i></i><i></i><i></i><i></i></div>
         <div class="cue">아래로 스크롤<i></i></div>
         <div class="hero">
           <h1>Beyond<br />the frame.</h1>
@@ -705,8 +774,7 @@
         .join(' ');
       const words = $('#say span'),
         shots = $('.shot'),
-        tabs = $('.tabs span'),
-        tc = document.getElementById('tc');
+        tabs = $('.tabs span');
       document.querySelector('.meter').innerHTML = [
         40, 65, 52, 80, 60, 88, 45, 72, 58, 35,
       ]
@@ -723,11 +791,6 @@
               : 1 - r.top / innerHeight,
           );
           el.style.setProperty('--p', p.toFixed(4));
-          if (el.id === 'top') {
-            const f = Math.floor(p * 900),
-              z = n => String(n).padStart(2, '0');
-            tc.textContent = `00:00:${z(Math.floor(f / 30))}:${z(f % 30)}`;
-          }
           if (el.id === 'about')
             words.forEach((w, i) =>
               w.classList.toggle('on', i < p * 1.15 * words.length),
