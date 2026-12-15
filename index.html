@@ -7,7 +7,7 @@
       name="viewport"
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
-    <title>YCMedia 청소년교회 미디어팀 (연속 전환)</title>
+    <title>YCMedia 청소년교회 미디어팀</title>
     <meta
       name="claude:search"
       content="천안아산 제자청소년교회 미디어팀 YCMedia 소개 페이지. 스크롤하면 뷰파인더 프레임이 화면 밖으로 확장되고 영상, 디자인, 방송 사역 장면이 차례로 움직인다. 남색 무대 조명 분위기의 스크롤 애니메이션 원페이지 사이트."
@@ -414,6 +414,16 @@
         clip-path: polygon(50% 0, 100% 100%, 0 100%);
         left: 29%;
         bottom: calc(-50% + var(--s) * 65%);
+      }
+      /* Design 사각형 가장자리 잔상 방지 */
+      .art {
+        isolation: isolate;
+        transform: translateZ(0);
+      }
+      .art .b {
+        right: 22%;
+        translate: calc((1 - var(--s)) * 60%) 0;
+        opacity: calc(var(--s) * 3);
       }
       .meter {
         position: absolute;
